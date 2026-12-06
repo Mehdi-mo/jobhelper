@@ -1,0 +1,25 @@
+# --- secrets ---
+.env
+.env.*
+*.key
+
+# --- my personal data: never goes to GitHub ---
+cv.txt
+cv_*.txt
+private/
+
+# --- python ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.pytest_cache/
+*.egg-info/
+
+# --- editors and OS ---
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+.DS_Store
