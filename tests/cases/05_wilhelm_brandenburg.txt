@@ -1,0 +1,32 @@
+SAP Analytics Spezialist (m/w/d)
+
+Wir suchen eine analytisch denkende Persönlichkeit, die datengetriebene Entscheidungen ermöglicht, moderne SAP-Analytics-Lösungen weiterentwickelt und die digitale Transformation mit innovativen Reporting- und Datenplattformen aktiv vorantreibt.
+
+Unsere Benefits für Dich:
+
+* Zuschüsse für Ihre Mobilität, Sport- und Freizeitaktivitäten
+* Vereinbarkeit von Job und Familie durch flexible Arbeitszeiten und ein hybrides Arbeitsmodell mit 40% remote Anteil
+* Raum für Mitgestaltung, Projektverantwortung und Ihre Ideen
+* Weiterentwicklungsmöglichkeiten und Schulungen, in denen Sie Ihre Kompetenzen ausbauen können
+
+Das wünschen wir uns von Dir:
+
+* Erfolgreich abgeschlossenes Studium der Informatik, Wirtschaftsinformatik, Mathematik oder eine vergleichbare Qualifikation mit Schwerpunkt Data & Analytics
+* Fundierte Berufserfahrung im Analytics- oder Data-Warehouse-Umfeld, insbesondere mit SAP Analytics Cloud (SAC), SAP Datasphere, SAP BW/4HANA oder der SAP Business Data Cloud
+* Erfahrung im Aufbau von Reporting- und Planungsanwendungen sowie in der Datenmodellierung wird vorausgesetzt.
+* Kenntnisse in der Datenintegration, ETL-Prozessen und im Umgang mit heterogenen Datenquellen sind von Vorteil
+* Idealerweise Erfahrung in der Einführung neuer Technologien sowie im Aufbau von Strukturen und Standards in einem Greenfield-Umfeld
+* Eine strukturierte, eigenverantwortliche Arbeitsweise, ausgeprägte Beratungskompetenz sowie analytische und konzeptionelle Fähigkeiten zeichnen das Profil aus
+* Sehr gute Deutschkenntnisse in Wort und Schrift sowie die Fähigkeit, technische Sachverhalte verständlich zu vermitteln, runden das Profil ab
+
+Dein Verantwortungsbereich bei uns:
+
+* Übernahme einer zentralen Rolle bei der Einführung und strategischen Weiterentwicklung der SAP-Analytics-Landschaft im Rahmen einer mehrjährigen Greenfield-Transformation in den Fleisch- und Wurstwerken der REWE Group
+* Konzeption und Implementierung moderner Reporting-, Planungs- und Dashboard-Lösungen zur Unterstützung datengetriebener Entscheidungen in den Fachbereichen
+* Entwicklung von Datenmodellen, Datenflüssen und Integrationsszenarien (z. B. SAP S/4HANA, ECC und Non-SAP-Quellen) sowie Sicherstellung einer performanten und skalierbaren Architektur
+* Aufbau und Weiterentwicklung des internen Know-hows im Bereich SAP Analytics sowie Beratung von Business und IT als zentraler Ansprechpartner und Sparringspartner
+* Steuerung externer Dienstleister unter Einhaltung von Konzern- und Architekturvorgaben, Best Practices sowie definierten Qualitätsstandards
+* Analyse fachlicher Anforderungen, Übersetzung in technische Lösungen und Begleitung von Projekten von der Konzeption bis zum Go-Live
+
+Über Wilhelm Brandenburg
+Als führender Eigenmarkenlieferant der REWE Group erwirtschaften wir mit 3.000 Mitarbeitenden über 850 Millionen Euro Umsatz.

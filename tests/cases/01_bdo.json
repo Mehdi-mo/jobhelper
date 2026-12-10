@@ -1,0 +1,15 @@
+{
+  "id": "01_bdo",
+  "title": "Praktikant / Werkstudent Financial Services (Audit & Advisory)",
+  "company": "BDO",
+  "source_url": "",
+  "saved_on": "2026-12-06",
+  "language": "mixed",
+  "note": "Requirements are English under a German heading. Tests that the tasks section is ignored.",
+  "expected": {
+    "must_include": ["Python", "Excel", "German", "English", "economics"],
+    "must_not_include": ["ICAAP", "stress testing", "treasury", "non-performing", "analytical and comprehension"],
+    "required_count": [5, 7],
+    "score": [60, 75]
+  }
+}

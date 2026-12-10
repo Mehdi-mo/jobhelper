@@ -1,0 +1,15 @@
+{
+  "id": "04_arwa_kueche",
+  "title": "Küchenmitarbeiter Gemeinschaftsverpflegung (m/w/d)",
+  "company": "ARWA Personaldienstleistungen",
+  "source_url": "",
+  "saved_on": "2026-12-06",
+  "language": "de",
+  "note": "The must-fail case. Four of six profile bullets are soft and must disappear. Berufserfahrung has no subject and must be completed from the job title.",
+  "expected": {
+    "must_include": ["Gesundheitszeugnis", "Berufserfahrung"],
+    "must_not_include": ["Kommunikationsfähigkeit", "Teamfähigkeit", "Zuverlässigkeit", "Selbständiges", "Portionierung", "Arbeitnehmerüberlassung"],
+    "required_count": [2, 3],
+    "score": [0, 10]
+  }
+}

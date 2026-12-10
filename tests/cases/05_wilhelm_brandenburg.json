@@ -1,0 +1,15 @@
+{
+  "id": "05_wilhelm_brandenburg",
+  "title": "SAP Analytics Spezialist (m/w/d)",
+  "company": "Wilhelm Brandenburg (REWE Group)",
+  "source_url": "",
+  "saved_on": "2026-12-06",
+  "language": "de",
+  "note": "Both headings are unusual: Das wuenschen wir uns von Dir and Dein Verantwortungsbereich. This case exists to stop the tasks section leaking back in. Senior role, should score low.",
+  "expected": {
+    "must_include": ["SAP", "Berufserfahrung", "Deutsch", "Studium", "Beratungskompetenz"],
+    "must_not_include": ["Go-Live", "Dienstleister", "S/4HANA", "Greenfield-Transformation", "Arbeitsweise"],
+    "required_count": [4, 6],
+    "score": [0, 30]
+  }
+}

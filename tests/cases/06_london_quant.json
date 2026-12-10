@@ -1,0 +1,15 @@
+{
+  "id": "06_london_quant",
+  "title": "Quantitative Data Engineer",
+  "company": "quantitative finance firm, London",
+  "source_url": "",
+  "saved_on": "2026-12-06",
+  "language": "en",
+  "note": "English heading as a question. Contains a sentence saying finance experience is NOT needed - it must not become a skill. is desirable must become nice_to_have. The 2:1 grade cannot be proved by a CV with no grades.",
+  "expected": {
+    "must_include": ["Python", "algorithms", "statistics", "degree"],
+    "must_not_include": ["Finance experience", "Motivation", "collaborative", "Onboarding", "barista"],
+    "required_count": [4, 6],
+    "score": [60, 100]
+  }
+}

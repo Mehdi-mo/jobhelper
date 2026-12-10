@@ -1,0 +1,15 @@
+{
+  "id": "03_telefonica",
+  "title": "Werkstudent (m/w/d) im Bereich Data Science",
+  "company": "Telefónica Deutschland",
+  "source_url": "",
+  "saved_on": "2026-12-06",
+  "language": "de",
+  "note": "Hashtags everywhere. The degree bullet is idealerweise, so nice_to_have. Needs TODAY for the 3-4 Semester rule. sehr gute Deutschkenntnisse is above B2.",
+  "expected": {
+    "must_include": ["Python", "Deutsch", "Englisch", "Semester"],
+    "must_not_include": ["Interesse", "Teamgeist", "eigeninitiativ", "Denkvermögen", "Cloud-Infrastruktur", "GenAI"],
+    "required_count": [3, 5],
+    "score": [25, 60]
+  }
+}

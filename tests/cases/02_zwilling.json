@@ -1,0 +1,15 @@
+{
+  "id": "02_zwilling",
+  "title": "Werkstudent Sales Reporting & Business Intelligence (m/w/d)",
+  "company": "ZWILLING Beauty Group",
+  "source_url": "",
+  "saved_on": "2026-12-06",
+  "language": "de",
+  "note": "Power BI appears in the tasks section as a duty and in the profile as idealerweise. Only the second counts, and as nice_to_have.",
+  "expected": {
+    "must_include": ["Excel", "Power BI", "Deutsch", "Englisch", "Studium"],
+    "must_not_include": ["Interesse an Daten", "Arbeitsweise", "Zuverlässigkeit", "Sell-Out", "Automatisierung"],
+    "required_count": [3, 5],
+    "score": [75, 100]
+  }
+}
