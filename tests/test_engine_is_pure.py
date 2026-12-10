@@ -24,15 +24,32 @@ def test_importing_the_engine_prints_nothing_and_opens_nothing():
 
 
 def test_the_engine_does_not_import_the_network_client():
-    import jobhelper.engine  # noqa: F401
+    """In a fresh process. Checking sys.modules in THIS process would only
+    prove that no earlier test imported the client - which is about the test
+    run, not about the engine."""
+    code = (
+        "import sys\n"
+        "import jobhelper.engine\n"
+        "assert 'jobhelper.model_client' not in sys.modules, 'engine pulled in the client'\n"
+        "assert 'requests' not in sys.modules, 'engine pulled in requests'\n"
+    )
+    done = subprocess.run(
+        [sys.executable, "-c", code], cwd=ROOT, capture_output=True, text=True
+    )
+    assert done.returncode == 0, done.stderr
 
-    assert "jobhelper.model_client" not in sys.modules
 
-
-def test_the_engine_needs_no_api_key():
-    import os
-
-    import jobhelper.engine as engine
-
-    assert "LLM_API_KEY" not in engine.__dict__
-    assert os.environ.get("LLM_API_KEY") is None or True  # never read at import
+def test_the_engine_reads_no_environment_variable_on_import():
+    code = (
+        "import os\n"
+        "real = os.environ.get\n"
+        "def watched(name, default=None):\n"
+        "    assert not name.startswith(('LLM_', 'GMAIL_', 'ANTHROPIC_')), name\n"
+        "    return real(name, default)\n"
+        "os.environ.get = watched\n"
+        "import jobhelper.engine\n"
+    )
+    done = subprocess.run(
+        [sys.executable, "-c", code], cwd=ROOT, capture_output=True, text=True
+    )
+    assert done.returncode == 0, done.stderr

@@ -22,6 +22,9 @@ Do not build any part of it here.
 6. `import jobhelper.engine` must call no API, read no file and print
    nothing. There is a test for this; do not weaken it.
 7. `run.py` and `app.py` are the only files that read input or print.
+8. Tests must not depend on each other or on a clock. Anything about what
+   the engine imports is checked in a fresh subprocess, because one test
+   file importing the network client would otherwise hide the problem.
 
 ## Layout
 
@@ -52,4 +55,4 @@ No new dependencies without a reason written in the commit message.
 
     python -m pytest tests -q
 
-before committing. 64 tests, all must pass.
+before committing. 72 tests, all must pass.

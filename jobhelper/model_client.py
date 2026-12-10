@@ -30,7 +30,7 @@ def make_client(
     base_url: str | None = None,
     model: str | None = None,
     timeout: int = 90,
-    retries: int = 3,
+    retries: int = 4,
 ):
     """Return a function that takes a prompt and returns the model's text."""
     api_key = api_key or os.environ.get("LLM_API_KEY", "")
@@ -46,13 +46,19 @@ def make_client(
     url = f"{base_url}/chat/completions"
     headers = {"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"}
 
+    # Providers disagree about temperature: Groq wants it, newer Claude models
+    # reject it outright. Start by asking for 0 - we want the same answer for
+    # the same posting - and drop it if the provider says no.
+    send_temperature = True
+
     def call_model(prompt: str) -> str:
+        nonlocal send_temperature
         body = {
             "model": model,
             "messages": [{"role": "user", "content": prompt}],
-            # low temperature: we want the same answer for the same posting
-            "temperature": 0,
         }
+        if send_temperature:
+            body["temperature"] = 0
 
         wait = 2
         last = ""
@@ -62,6 +68,15 @@ def make_client(
             except requests.RequestException as err:
                 last = f"could not reach {base_url}: {err}"
             else:
+                if response.status_code == 429:
+                    # A rate limit is not a network hiccup. Free tiers count
+                    # tokens per MINUTE, so a 2 second retry always fails
+                    # again. Wait what the provider asks for, or a minute.
+                    wait = _retry_after(response, default=60)
+                    last = f"rate limited by the provider (waited {wait:.0f}s)"
+                    if attempt < retries:
+                        time.sleep(wait)
+                    continue
                 if response.status_code == 200:
                     try:
                         return response.json()["choices"][0]["message"]["content"]
@@ -69,7 +84,16 @@ def make_client(
                         raise ApiError(
                             f"The provider answered with something unexpected: {err}"
                         ) from err
-                if response.status_code in (408, 429, 500, 502, 503, 504):
+                if (
+                    response.status_code == 400
+                    and send_temperature
+                    and "temperature" in response.text.lower()
+                ):
+                    send_temperature = False
+                    body.pop("temperature", None)
+                    last = "this model does not accept temperature - asked again without it"
+                    continue
+                if response.status_code in (408, 500, 502, 503, 504):
                     last = f"HTTP {response.status_code} from the provider"
                 else:
                     raise ApiError(
@@ -84,6 +108,17 @@ def make_client(
         raise ApiError(f"Gave up after {retries} tries: {last}")
 
     return call_model
+
+
+def _retry_after(response, default: float) -> float:
+    """Seconds to wait, from the provider's own header when it sends one."""
+    header = response.headers.get("retry-after") or response.headers.get("Retry-After")
+    if header:
+        try:
+            return min(max(float(header), 1.0), 120.0)
+        except ValueError:
+            pass
+    return default
 
 
 def load_dotenv(path: str = ".env") -> None:
